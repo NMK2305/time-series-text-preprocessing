@@ -10,6 +10,10 @@ parts:
       - file: 02_text_eda
       - file: 04_text_preprocessing
       - file: 05_text_representations
+  - caption: Extensions
+    chapters:
+      - file: 07_weather_backtest
+      - file: 08_supervised_contrastive_minilm
   - caption: Report
     chapters:
       - file: 06_comparative_report
