@@ -1,6 +1,6 @@
 # Data Preprocessing for Time Series and Text
 
-This project explores preprocessing for hourly air-quality measurements and movie reviews. The first two notebooks use exploratory data analysis to guide the later forecasting and text-classification experiments.
+This project measures how preprocessing choices affect one-hour PM₂.₅ forecasting and IMDb sentiment analysis. It includes controlled comparisons, error and significance tests, and the two advanced studies on Granger predictability and Sentence Transformer embeddings.
 
 | Student | Student ID |
 | --- | --- |
@@ -10,22 +10,34 @@ This project explores preprocessing for hourly air-quality measurements and movi
 
 | Part | Dataset | Notebook |
 | --- | --- | --- |
-| A · Time series | Hourly Beijing air-quality and weather measurements from Aotizhongxin station, March 2013 through February 2017. The target is PM₂.₅ concentration. [UCI source](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) · [Kaggle mirror](https://www.kaggle.com/datasets/sid321axn/beijing-multisite-airquality-data-set) | [Time-series EDA](book/01_time_series_eda.ipynb) |
-| B · Text | IMDb movie reviews labeled positive or negative. The notebook uses the 25,000 labeled training reviews and reserves the official test split for later evaluation. [Stanford source](https://ai.stanford.edu/~amaas/data/sentiment/) · [Hugging Face dataset](https://huggingface.co/datasets/stanfordnlp/imdb) | [Text EDA](book/02_text_eda.ipynb) |
+| A · Time series | 35,064 hourly air-quality and weather observations from Aotizhongxin station, Beijing, March 2013 through February 2017. The target is PM₂.₅ concentration. [UCI source](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) · [Kaggle mirror](https://www.kaggle.com/datasets/sid321axn/beijing-multisite-airquality-data-set) | [Time-series EDA](book/01_time_series_eda.ipynb) · [Preprocessing, Random Forest and Granger](book/03_time_series_preprocessing.ipynb) |
+| B · Text | IMDb movie reviews labeled positive or negative. The project uses the official 25,000-review training and test splits. [Stanford source](https://ai.stanford.edu/~amaas/data/sentiment/) · [Hugging Face dataset](https://huggingface.co/datasets/stanfordnlp/imdb) | [Text EDA](book/02_text_eda.ipynb) · [Cleaning and tokenization](book/04_text_preprocessing.ipynb) · [Word2Vec and MiniLM](book/05_text_representations.ipynb) |
+
+The [comparative report](book/06_comparative_report.ipynb) summarizes the measured results and their limitations.
 
 ## Run locally
 
-From the repository root, create a Python 3.12 environment and start JupyterLab.
+From the repository root, create a Python 3.12 environment and install the notebook and book dependencies.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m jupyterlab
+python -m pip install -r requirements.txt -r requirements-book.txt
 ```
 
-Open either notebook in `book/` and choose **Kernel → Restart Kernel and Run All Cells**. Each notebook downloads its source data on first run and caches it under `.cache/data/` for subsequent runs.
+Run every notebook in book order, then build the static HTML.
 
-## Jupyter Book
+```bash
+python scripts/run_notebooks.py
+jupyter-book build book --all --warningiserror
+```
 
-The notebooks in `book/` will be the source chapters for the Jupyter Book. Build instructions and the GitHub Pages URL will be added when the book is set up.
+Open `book/_build/html/index.html` to read the book. You can also start `python -m jupyterlab`, open a notebook in `book/`, and choose **Kernel → Restart Kernel and Run All Cells**.
+
+The first run downloads the original data, English NLTK resources and the pinned MiniLM model into `.cache/`. The IMDb archive is about 84 MB and the MiniLM weights are about 91 MB. The project uses CPU training. Cross-validation, Word2Vec and MiniLM inference take the most time. The time-series and text chapters can be run independently.
+
+The word clouds and Granger graph use Matplotlib. Word2Vec implements skip-gram with negative sampling in PyTorch, and Phillips–Perron uses a NumPy Bartlett estimate and statsmodels regression tools. The pretrained [MiniLM model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) is loaded through the Sentence Transformer library named in the assignment.
+
+## Publish on GitHub Pages
+
+In the repository's **Settings → Pages**, select **GitHub Actions** as the source. Push the chapters and their saved outputs to `main` to trigger the [Pages workflow](.github/workflows/pages.yml). It builds the book with the saved notebook outputs. Once the deployment succeeds, the [GitHub Pages book](https://nmk2305.github.io/time-series-text-preprocessing/) is the URL to submit on Moodle.

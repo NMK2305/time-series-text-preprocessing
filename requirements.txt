@@ -1,10 +1,20 @@
+# Notebook tooling
 ipykernel==6.31.0
 jupyterlab==4.4.7
-matplotlib==3.10.6
 nbconvert==7.16.6
+
+# Analysis libraries listed in the assignment
+matplotlib==3.10.6
 numpy==2.2.6
 pandas==2.3.3
-pyarrow==21.0.0
-requests==2.32.5
 scipy==1.16.3
 statsmodels==0.14.5
+scikit-learn==1.7.2
+nltk==3.9.2
+holidays==0.82
+tokenizers==0.21.4
+torch==2.8.0
+sentence-transformers==4.1.0
+
+# Compatibility constraint for the MiniLM runtime used by sentence-transformers
+transformers==4.51.3

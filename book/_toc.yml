@@ -1,0 +1,15 @@
+format: jb-book
+root: index
+parts:
+  - caption: Part A · Time series
+    chapters:
+      - file: 01_time_series_eda
+      - file: 03_time_series_preprocessing
+  - caption: Part B · Text
+    chapters:
+      - file: 02_text_eda
+      - file: 04_text_preprocessing
+      - file: 05_text_representations
+  - caption: Report
+    chapters:
+      - file: 06_comparative_report
