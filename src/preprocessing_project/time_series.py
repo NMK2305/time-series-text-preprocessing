@@ -52,10 +52,10 @@ def benchmark_imputation(series, rng, mask_fraction=0.05):
             "Method": method, "Available estimates": int(comparison[method].notna().sum()),
             "MAE": mean_absolute_error(truth, comparison.loc[scoreable, method]),
             "RMSE": root_mean_squared_error(truth, comparison.loc[scoreable, method]),
-            "Ljung–Box Q(10)": ljung_box.loc[10, "lb_stat"],
-            "Ljung–Box p(10)": ljung_box.loc[10, "lb_pvalue"],
-            "Ljung–Box Q(24)": ljung_box.loc[24, "lb_stat"],
-            "Ljung–Box p(24)": ljung_box.loc[24, "lb_pvalue"],
+            "Ljung-Box Q(10)": ljung_box.loc[10, "lb_stat"],
+            "Ljung-Box p(10)": ljung_box.loc[10, "lb_pvalue"],
+            "Ljung-Box Q(24)": ljung_box.loc[24, "lb_stat"],
+            "Ljung-Box p(24)": ljung_box.loc[24, "lb_pvalue"],
         })
     return pd.DataFrame(results).set_index("Method").sort_values("RMSE"), residuals, masked_positions
 
@@ -76,7 +76,7 @@ def phillips_perron(values, bandwidth=None):
         covariance = np.dot(residuals[lag:], residuals[:-lag]) / n
         long_run_variance += 2 * (1 - lag / (bandwidth + 1)) * covariance
     if long_run_variance <= 0 or gamma_zero <= 0:
-        raise ValueError("Phillips–Perron requires a positive residual variance.")
+        raise ValueError("Phillips-Perron requires a positive residual variance.")
 
     rho = regression.params[1]
     sigma = regression.bse[1]

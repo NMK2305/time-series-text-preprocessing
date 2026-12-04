@@ -36,7 +36,7 @@ Open `book/_build/html/index.html` to read the book. You can also start `python 
 
 The first run downloads the original data, English NLTK resources and the pinned MiniLM model into `.cache/`. The IMDb archive is about 84 MB and the MiniLM weights are about 91 MB. The project uses CPU training. Cross-validation, Word2Vec and MiniLM inference take the most time. The time-series and text chapters can be run independently.
 
-The word clouds and Granger graph use Matplotlib. Word2Vec implements skip-gram with negative sampling in PyTorch, and Phillips–Perron uses a NumPy Bartlett estimate and statsmodels regression tools. The sentiment projection implements the supervised contrastive loss directly in PyTorch. The pretrained [MiniLM model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) is loaded through the Sentence Transformer library named in the assignment.
+The word clouds and Granger graph use Matplotlib. Word2Vec implements skip-gram with negative sampling in PyTorch, and Phillips-Perron uses a NumPy Bartlett estimate and statsmodels regression tools. The sentiment projection implements the supervised contrastive loss directly in PyTorch. The pretrained [MiniLM model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) is loaded through the Sentence Transformer library named in the assignment.
 
 ## Publish on GitHub Pages
 
